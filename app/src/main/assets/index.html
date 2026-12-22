@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infinity &amp; Song</title>
+<meta name="claude:search" content="Diário digital romântico de fã sobre Satoru Gojo e Utahime Iori. Tema vermelho e branco personalizável. Reúne mensagens, cartas, diários, linha do tempo, galeria, contador e calendário.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;700&family=Caveat:wght@500;700&family=Noto+Sans+Thai:wght@400;700&display=swap">
+<style>
+:root{--bg:#f1eefc;--card:#fdfcff;--tx:#34304d;--mu:#77718f;--blue:#cbe6fc;--blue2:#3f8fc9;--lil:#e2d4fa;--lil2:#8a6bbd;--gold:#c6a04c;--line:#d9d2f3;--paper:#fff8e6;color-scheme:light}
+:root{--a:#c8102e}
+:root{--bg:color-mix(in srgb,var(--a) 3%,#fff);--card:#fff;--tx:#2e1a1e;--mu:#7d6167;--blue:color-mix(in srgb,var(--a) 10%,#fff);--blue2:var(--a);--lil:color-mix(in srgb,var(--a) 22%,#fff);--lil2:color-mix(in srgb,var(--a) 80%,#000);--line:color-mix(in srgb,var(--a) 20%,#fff);--paper:#fffaf6}
+:root[data-theme=dark]{--bg:color-mix(in srgb,var(--a) 7%,#131013);--card:color-mix(in srgb,var(--a) 9%,#1e1a1d);--tx:#f8eef0;--mu:#bfaab0;--blue:color-mix(in srgb,var(--a) 28%,#1e1a1d);--blue2:color-mix(in srgb,var(--a) 45%,#fff);--lil:color-mix(in srgb,var(--a) 46%,#1e1a1d);--lil2:color-mix(in srgb,var(--a) 35%,#fff);--line:color-mix(in srgb,var(--a) 35%,#1e1a1d);--paper:#2a2224;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.55 var(--fb,'Zen Maru Gothic','Noto Sans Thai',system-ui,sans-serif)}
+h1,h2,h3{font-family:var(--ft,'Shippori Mincho',serif);line-height:1.25;margin:.2em 0 .5em}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:.4em .95em;transition:transform .15s,background .2s}
+button:hover{transform:translateY(-1px)}button.main{background:var(--lil);border-color:var(--gold)}button.on{background:var(--blue);border-color:var(--blue2)}
+input,textarea,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.55em .7em}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:8px;flex-wrap:wrap}
+header b{font:700 1.25rem 'Shippori Mincho',serif}header b i{color:var(--gold);font-style:normal}
+nav{position:sticky;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--bg);border-block:1px solid var(--line)}
+nav button{white-space:nowrap}
+main{max-width:920px;margin:auto;padding:16px 14px 90px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}@keyframes pop{50%{transform:scale(1.35);color:var(--gold)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r,18px);padding:14px;margin-bottom:12px;overflow-wrap:anywhere}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.grid .card{margin:0}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.sp{flex:1}
+small,.mu{color:var(--mu)}.act button{font-size:.82rem;padding:.2em .7em}
+.hero{text-align:center}.hero svg,.hero img{width:100%;max-height:330px;border-radius:22px;object-fit:cover}
+.msg{display:flex;gap:8px;margin:10px 0;align-items:flex-end}.msg.u{flex-direction:row-reverse}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--gold);background:var(--blue);color:var(--blue2);font-size:1.2rem}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover}.u .av{background:var(--lil);color:var(--lil2)}
+.bub{max-width:78%;background:var(--blue);padding:8px 13px;border-radius:18px 18px 18px 4px;overflow-wrap:anywhere}.u .bub{background:var(--lil);border-radius:18px 18px 4px 18px}
+.bub .act{opacity:.75}.bub .act button{border:0;background:none;padding:0 .4em}
+.letter{background:var(--paper) repeating-linear-gradient(transparent 0 31px,rgba(198,160,76,.22) 31px 32px);border:1px solid var(--gold);font:500 1.35rem/32px 'Caveat',cursive;white-space:pre-wrap;position:relative}
+.letter:after{content:"❀ ❀";position:absolute;right:12px;bottom:4px;color:var(--lil2)}.mem{display:block;width:100%;height:auto;border-radius:10px;margin:6px 0;border:4px solid #fff}.letter small{font:400 .8rem 'Zen Maru Gothic',sans-serif}
+.tl{border-left:2px solid var(--gold);margin-left:8px;padding-left:18px}.tl .card{position:relative}.tl .card:before{content:"✿";position:absolute;left:-27px;top:12px;color:var(--gold);background:var(--bg)}
+img.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.num{font:700 2.6rem 'Shippori Mincho',serif;display:inline-block}.num.pop{animation:pop .45s}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal button{padding:.45em 0;border-radius:10px}.cal .has{background:var(--lil);border-color:var(--gold)}.cal .today{outline:2px solid var(--blue2)}
+dialog{border:1px solid var(--gold);border-radius:20px;background:var(--bg);color:var(--tx);width:min(520px,94vw);max-height:90vh}dialog::backdrop{background:#0d0b1a99}
+dialog label{display:block;margin:8px 0;font-size:.9rem}
+#toast{position:fixed;left:12px;right:12px;bottom:16px;margin:auto;max-width:380px;background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:11px 15px;box-shadow:0 8px 28px #0003;z-index:9;transition:.35s;opacity:0;transform:translateY(30px);pointer-events:none}#toast.show{opacity:1;transform:none}
+.petal{position:fixed;top:-20px;color:var(--lil2);opacity:.35;pointer-events:none;animation:fall 14s linear infinite}@keyframes fall{to{transform:translate(40px,110vh) rotate(300deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--bg:#f7f5f0;--card:#fffefb;--tx:#161414;--mu:#66605c;--line:#c9c3bb;--paper:#fffdf6;--gold:#161414;--blue:#eeebe5;--lil:color-mix(in srgb,var(--a) 14%,#fffefb)}
+:root[data-theme=dark]{--bg:#121111;--card:#1b1a19;--tx:#f1eee8;--mu:#aaa49d;--line:#44403b;--paper:#211f1c;--gold:#f1eee8;--blue:#2a2825;--lil:color-mix(in srgb,var(--a) 35%,#1b1a19)}
+header{border-bottom:3px solid var(--tx)}header b i{color:var(--a)}
+nav{gap:16px;border-top:0;border-bottom:1px solid var(--tx)}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:.3em 0}nav button.on{background:none;border-color:var(--a);font-weight:700}
+button,input,select,textarea{border-radius:3px}button:hover{transform:none}button.main{background:var(--a);border-color:var(--a);color:#fff}
+.card,dialog,#toast{border-radius:var(--r,4px);box-shadow:none}
+main{animation:none}
+h1{font-size:2.3rem;margin:.1em 0}.lead{margin:0;font-size:1.05rem}
+.panels{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0 18px}
+@media(min-width:700px){.panels{grid-template-columns:repeat(3,1fr)}}
+.panels img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:2px solid var(--tx)}
+.cover{width:100%;max-height:320px;object-fit:cover}
+.quote{border-left:4px solid var(--a);padding:2px 0 2px 14px;margin-bottom:16px}
+:root{--fl:#2f7fc1}:root[data-theme=dark]{--fl:#8cc8f2}
+header b i,.tl .card:before{color:var(--fl)}
+.msg.s .av,.row.s .av{color:var(--fl)}
+</style>
+</head>
+<body>
+<header><b id="brand"><img src="img/icone.png" alt="" style="width:56px;height:56px;border-radius:12px;vertical-align:middle;margin-right:10px">Infinity <i>✿</i> Song</b>
+<div class="row" style="margin:0">
+<select id="lang" data-p="lang" aria-label="Idioma" style="width:auto"></select>
+<button id="mus" aria-label="Música ambiente">Música</button>
+<input id="vol" type="range" min="0" max="100" value="35" aria-label="Volume" style="width:80px;padding:0">
+<button id="theme" aria-label="Alternar tema">◐</button>
+</div></header>
+<nav id="nav"></nav>
+<main id="app">Abrindo o diário…</main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script>
+addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
+const D={"Início":["Home","Inicio","หน้าแรก"],"Mensagens":["Messages","Mensajes","ข้อความ"],"Cartas":["Letters","Cartas","จดหมาย"],"Diário de Satoru":["Satoru's diary","Diario de Satoru","ไดอารี่ของซาโตรุ"],"Diário de Utahime":["Utahime's diary","Diario de Utahime","ไดอารี่ของอุตาฮิเมะ"],"Linha do tempo":["Timeline","Línea de tiempo","ไทม์ไลน์"],"Galeria":["Gallery","Galería","แกลเลอรี"],"Provocações":["Teasing","Bromas","การหยอกล้อ"],"Calendário":["Calendar","Calendario","ปฏิทิน"],"Favoritos":["Favorites","Favoritos","รายการโปรด"],"Personalizar":["Customize","Personalizar","ปรับแต่ง"],"Música":["Music","Música","เพลง"],"Volume":["Volume","Volumen","ระดับเสียง"],"Alternar tema":["Toggle theme","Cambiar tema","สลับธีม"],"Música ambiente":["Ambient music","Música ambiental","เพลงบรรยากาศ"],"Idioma":["Language","Idioma","ภาษา"],"Cada memória de vocês tem um lugar aqui.":["Every memory of you two has a place here.","Cada recuerdo de ustedes tiene un lugar aquí.","ทุกความทรงจำของคุณทั้งสองมีที่อยู่ตรงนี้"],"Satoru diz:":["Satoru says:","Satoru dice:","ซาโตรุบอกว่า:"],"Utahime diz:":["Utahime says:","Utahime dice:","อุตาฮิเมะบอกว่า:"],"Outra frase":["Another line","Otra frase","ประโยคอื่น"],"Ver notificação":["See notification","Ver notificación","ดูการแจ้งเตือน"],"Foto de Satoru":["Satoru's photo","Foto de Satoru","รูปของซาโตรุ"],"Foto de Utahime":["Utahime's photo","Foto de Utahime","รูปของอุตาฮิเมะ"],"Remover foto de Satoru":["Remove Satoru's photo","Quitar foto de Satoru","ลบรูปของซาโตรุ"],"Remover foto de Utahime":["Remove Utahime's photo","Quitar foto de Utahime","ลบรูปของอุตาฮิเมะ"],"Trocar capa":["Change cover","Cambiar portada","เปลี่ยนปก"],"Restaurar capa":["Restore cover","Restaurar portada","คืนค่าปก"],"Backup":["Backup","Copia de seguridad","สำรองข้อมูล"],"Nenhum arquivo salvo ainda.":["No file saved yet.","Aún no se ha guardado ningún archivo.","ยังไม่เคยบันทึกไฟล์"],"Último arquivo salvo em":["Last file saved on","Último archivo guardado el","บันทึกไฟล์ล่าสุดเมื่อ"],"Baixar arquivo":["Download file","Descargar archivo","ดาวน์โหลดไฟล์"],"Restaurar de arquivo":["Restore from file","Restaurar desde archivo","กู้คืนจากไฟล์"],"Copiar texto":["Copy text","Copiar texto","คัดลอกข้อความ"],"Colar texto":["Paste text","Pegar texto","วางข้อความ"],"App de fã, sem vínculo oficial. Histórias e frases são inventadas.":["Unofficial fan app. Stories and lines are made up.","App de fans, no oficial. Historias y frases inventadas.","แอปแฟนคลับ ไม่เป็นทางการ เรื่องราวและคำพูดแต่งขึ้น"],"Conversa":["Chat","Conversación","แชต"],"Nenhuma mensagem ainda.":["No messages yet.","Aún no hay mensajes.","ยังไม่มีข้อความ"],"Como Satoru":["As Satoru","Como Satoru","ส่งเป็นซาโตรุ"],"Como Utahime":["As Utahime","Como Utahime","ส่งเป็นอุตาฮิเมะ"],"resposta automática":["auto reply","respuesta automática","ตอบกลับอัตโนมัติ"],"Escreva uma mensagem":["Write a message","Escribe un mensaje","พิมพ์ข้อความ"],"Mensagem":["Message","Mensaje","ข้อความ"],"Enviar":["Send","Enviar","ส่ง"],"Editar":["Edit","Editar","แก้ไข"],"Excluir":["Delete","Eliminar","ลบ"],"Favoritar":["Favorite","Marcar favorito","เพิ่มในรายการโปรด"],"Cartas não enviadas":["Unsent letters","Cartas no enviadas","จดหมายที่ไม่ได้ส่ง"],"Escrever carta":["Write a letter","Escribir carta","เขียนจดหมาย"],"Nenhuma carta aqui. Ainda.":["No letters here. Yet.","Ninguna carta aquí. Todavía.","ยังไม่มีจดหมาย"],"Criada em":["Created on","Creada el","เขียนเมื่อ"],"Coisas que aprendi sobre Utahime":["Things I learned about Utahime","Cosas que aprendí sobre Utahime","สิ่งที่ฉันได้เรียนรู้เกี่ยวกับอุตาฮิเมะ"],"O que não digo sobre Satoru":["What I don't say about Satoru","Lo que no digo sobre Satoru","สิ่งที่ฉันไม่พูดเกี่ยวกับซาโตรุ"],"Nova anotação":["New note","Nueva nota","บันทึกใหม่"],"Nossa linha do tempo":["Our timeline","Nuestra línea de tiempo","ไทม์ไลน์ของเรา"],"Novo acontecimento":["New event","Nuevo acontecimiento","เพิ่มเหตุการณ์"],"Galeria de memórias":["Memory gallery","Galería de recuerdos","แกลเลอรีความทรงจำ"],"Todas":["All","Todas","ทั้งหมด"],"Kyoto":["Kyoto","Kioto","เกียวโต"],"Tokyo":["Tokyo","Tokio","โตเกียว"],"Encontros":["Dates","Citas","เดต"],"Missões":["Missions","Misiones","ภารกิจ"],"Festivais":["Festivals","Festivales","เทศกาล"],"Momentos cotidianos":["Everyday moments","Momentos cotidianos","ช่วงเวลาประจำวัน"],"Adicionar imagem":["Add image","Añadir imagen","เพิ่มรูปภาพ"],"Sem memórias nesta categoria. Adicione a primeira imagem.":["No memories in this category. Add the first image.","No hay recuerdos en esta categoría. Añade la primera imagen.","ยังไม่มีความทรงจำในหมวดนี้ เพิ่มรูปแรกได้เลย"],"Contador de provocações":["Teasing counter","Contador de bromas","ตัวนับการหยอกล้อ"],"Vezes que Satoru provocou Utahime":["Times Satoru teased Utahime","Veces que Satoru molestó a Utahime","จำนวนครั้งที่ซาโตรุแหย่อุตาฮิเมะ"],"Vezes que Utahime chamou Satoru de idiota":["Times Utahime called Satoru an idiot","Veces que Utahime llamó idiota a Satoru","จำนวนครั้งที่อุตาฮิเมะเรียกซาโตรุว่าคนบ้า"],"Vezes que Satoru pediu desculpas":["Times Satoru apologized","Veces que Satoru pidió perdón","จำนวนครั้งที่ซาโตรุขอโทษ"],"Mensagens carinhosas":["Sweet messages","Mensajes cariñosos","ข้อความหวานๆ"],"Datas especiais":["Special dates","Fechas especiales","วันพิเศษ"],"Mês anterior":["Previous month","Mes anterior","เดือนก่อน"],"Próximo mês":["Next month","Mes siguiente","เดือนถัดไป"],"Toque num dia para ver ou criar. As datas se repetem todo ano.":["Tap a day to view or create. Dates repeat every year.","Toca un día para ver o crear. Las fechas se repiten cada año.","แตะวันที่เพื่อดูหรือเพิ่ม วันพิเศษจะวนซ้ำทุกปี"],"Toque em ♡ numa carta ou memória para guardar aqui.":["Tap ♡ on a letter or memory to keep it here.","Toca ♡ en una carta o recuerdo para guardarlo aquí.","แตะ ♡ บนจดหมายหรือความทรงจำเพื่อเก็บไว้ที่นี่"],"Cor do tema":["Theme color","Color del tema","สีของธีม"],"Vermelho e branco":["Red and white","Rojo y blanco","แดงและขาว"],"Lilás":["Lilac","Lila","ม่วงไลแลค"],"Azul":["Blue","Azul","น้ำเงิน"],"Rosa":["Pink","Rosa","ชมพู"],"Verde":["Green","Verde","เขียว"],"Dourado":["Gold","Dorado","ทอง"],"Outra cor":["Another color","Otro color","สีอื่น"],"Letra":["Font","Letra","แบบอักษร"],"Clássica":["Classic","Clásica","คลาสสิก"],"Simples":["Simple","Sencilla","เรียบง่าย"],"Títulos manuscritos":["Handwritten titles","Títulos manuscritos","หัวข้อลายมือ"],"Tamanho do texto":["Text size","Tamaño del texto","ขนาดตัวอักษร"],"Pequeno":["Small","Pequeño","เล็ก"],"Médio":["Medium","Mediano","กลาง"],"Grande":["Large","Grande","ใหญ่"],"Cantos dos cartões":["Card corners","Esquinas de las tarjetas","มุมการ์ด"],"Retos":["Square","Rectas","เหลี่ยม"],"Suaves":["Soft","Suaves","มน"],"Bem redondos":["Very round","Muy redondas","โค้งมาก"],"Enfeite que cai":["Falling decoration","Adorno que cae","ของตกแต่งที่ร่วงลงมา"],"Flores":["Flowers","Flores","ดอกไม้"],"Corações":["Hearts","Corazones","หัวใจ"],"Estrelas":["Stars","Estrellas","ดาว"],"Nenhum":["None","Ninguno","ไม่มี"],"Frase da página inicial":["Home page phrase","Frase de la página de inicio","ข้อความหน้าแรก"],"Voltar ao padrão":["Reset to default","Volver a lo predeterminado","คืนค่าเริ่มต้น"],"Novo registro":["New entry","Nuevo registro","รายการใหม่"],"Autor":["Author","Autor","ผู้เขียน"],"Título":["Title","Título","ชื่อเรื่อง"],"Carta":["Letter","Carta","จดหมาย"],"Anotação":["Note","Nota","บันทึก"],"Data":["Date","Fecha","วันที่"],"Descrição":["Description","Descripción","รายละเอียด"],"Imagem (opcional)":["Image (optional)","Imagen (opcional)","รูปภาพ (ไม่บังคับ)"],"Categoria":["Category","Categoría","หมวดหมู่"],"Legenda":["Caption","Leyenda","คำบรรยาย"],"Trocar imagem (opcional)":["Change image (optional)","Cambiar imagen (opcional)","เปลี่ยนรูป (ไม่บังคับ)"],"Imagem":["Image","Imagen","รูปภาพ"],"O que celebrar":["What to celebrate","Qué celebrar","ฉลองเรื่องอะไร"],"Sua imagem":["Your image","Tu imagen","รูปของคุณ"],"Capa da página inicial":["Home page cover","Portada de inicio","ปกหน้าแรก"],"Cancelar":["Cancel","Cancelar","ยกเลิก"],"Salvar":["Save","Guardar","บันทึก"],"Fechar":["Close","Cerrar","ปิด"],"Restaurar":["Restore","Restaurar","กู้คืน"],"Excluir este item? Não dá para desfazer.":["Delete this item? This can't be undone.","¿Eliminar esto? No se puede deshacer.","ลบรายการนี้หรือไม่ ย้อนกลับไม่ได้"],"Selecione e copie o texto":["Select and copy the text","Selecciona y copia el texto","เลือกแล้วคัดลอกข้อความ"],"Restaurar backup (substitui tudo)":["Restore backup (replaces everything)","Restaurar copia (reemplaza todo)","กู้คืนข้อมูล (แทนที่ทั้งหมด)"],"Cole o backup aqui":["Paste the backup here","Pega la copia aquí","วางข้อมูลสำรองที่นี่"],"Substituir tudo pelo arquivo escolhido?":["Replace everything with this file?","¿Reemplazar todo con el archivo elegido?","แทนที่ทั้งหมดด้วยไฟล์นี้หรือไม่"],"Backup restaurado.":["Backup restored.","Copia restaurada.","กู้คืนข้อมูลแล้ว"],"Isso não é um backup válido. Nada mudou.":["That isn't a valid backup. Nothing changed.","No es una copia válida. Nada cambió.","ไฟล์สำรองไม่ถูกต้อง ไม่มีอะไรเปลี่ยนแปลง"],"Backup copiado. Cole num arquivo de texto e guarde.":["Backup copied. Paste it into a text file and keep it.","Copia copiada. Pégala en un archivo de texto y guárdala.","คัดลอกแล้ว วางในไฟล์ข้อความและเก็บไว้"],"Backup salvo.":["Backup saved.","Copia guardada.","บันทึกข้อมูลสำรองแล้ว"],"O arquivo não foi salvo. Tente de novo ou use \"Copiar texto\".":["The file wasn't saved. Try again or use \"Copy text\".","El archivo no se guardó. Inténtalo de nuevo o usa \"Copiar texto\".","ไม่ได้บันทึกไฟล์ ลองใหม่หรือใช้ \"คัดลอกข้อความ\""],"Não consegui ler essa imagem. Tente JPG ou PNG.":["I couldn't read that image. Try JPG or PNG.","No pude leer esa imagen. Prueba JPG o PNG.","อ่านรูปไม่ได้ ลองใช้ JPG หรือ PNG"],"Não consegui salvar neste navegador. O que mudou some ao recarregar.":["Couldn't save in this browser. Changes will be lost on reload.","No se pudo guardar en este navegador. Los cambios se perderán al recargar.","บันทึกในเบราว์เซอร์นี้ไม่ได้ ข้อมูลจะหายเมื่อโหลดใหม่"],"Este navegador bloqueou o armazenamento. Nada será salvo.":["This browser blocked storage. Nothing will be saved.","Este navegador bloqueó el almacenamiento. No se guardará nada.","เบราว์เซอร์นี้ปิดกั้นการจัดเก็บ ข้อมูลจะไม่ถูกบันทึก"],"Áudio indisponível neste navegador.":["Audio unavailable in this browser.","Audio no disponible en este navegador.","เบราว์เซอร์นี้เล่นเสียงไม่ได้"],"Admita: seu dia fica melhor quando eu apareço.":["Admit it: your day gets better when I show up.","Admítelo: tu día mejora cuando aparezco.","ยอมรับเถอะ พอฉันโผล่มา วันของเธอก็ดีขึ้น"],"Trouxe doces. Um é seu. Talvez.":["I brought sweets. One is yours. Maybe.","Traje dulces. Uno es tuyo. Quizá.","เอาขนมมา ชิ้นหนึ่งของเธอ มั้งนะ"],"Eu? Provocar você? Só todos os dias.":["Me? Tease you? Only every day.","¿Yo? ¿Molestarte? Solo todos los días.","ฉันเนี่ยนะแหย่เธอ ก็แค่ทุกวันเอง"],"Come alguma coisa antes de voltar ao trabalho, tá?":["Eat something before going back to work, okay?","Come algo antes de volver al trabajo, ¿sí?","กินอะไรก่อนกลับไปทำงานนะ"],"Sou ótimo em muitas coisas. Esperar resposta sua não é uma delas.":["I'm great at many things. Waiting for your reply isn't one.","Soy genial en muchas cosas. Esperar tu respuesta no es una.","ฉันเก่งหลายอย่าง แต่รอเธอตอบไม่ใช่หนึ่งในนั้น"],"Gostei de te ver rindo hoje.":["I liked seeing you laugh today.","Me gustó verte reír hoy.","วันนี้ดีใจที่เห็นเธอหัวเราะ"],"Se veio me irritar, volte depois do expediente.":["If you came to annoy me, come back after work.","Si vienes a fastidiar, vuelve después del trabajo.","ถ้าจะมากวน ค่อยมาหลังเลิกงาน"],"Você é um idiota. Chegou bem?":["You're an idiot. Did you get there safely?","Eres un idiota. ¿Llegaste bien?","นายมันบ้า ถึงปลอดภัยไหม"],"Não se acostume, mas obrigada.":["Don't get used to it, but thank you.","No te acostumbres, pero gracias.","อย่าได้ใจไป แต่ขอบคุณนะ"],"Guardei um chá para você. Não comente.":["I saved you some tea. Don't comment.","Te guardé un té. No digas nada.","เก็บชาไว้ให้ ไม่ต้องพูดอะไร"],"Pontualidade, Satoru. Procure no dicionário.":["Punctuality, Satoru. Look it up.","Puntualidad, Satoru. Búscala en el diccionario.","ตรงต่อเวลาน่ะ ซาโตรุ ไปเปิดพจนานุกรมดู"],"Só estou sorrindo porque o dia foi bom. Não é por sua causa.":["I'm only smiling because it was a good day. Not because of you.","Solo sonrío porque fue un buen día. No es por ti.","ที่ยิ้มเพราะวันนี้ดี ไม่ใช่เพราะนาย"],"Satoru deixou um docinho na sua mesa. 🍡":["Satoru left a sweet on your desk. 🍡","Satoru dejó un dulce en tu mesa. 🍡","ซาโตรุวางขนมไว้บนโต๊ะของคุณ 🍡"],"Utahime fingiu que não leu sua mensagem três vezes.":["Utahime pretended not to read your message three times.","Utahime fingió tres veces no leer tu mensaje.","อุตาฮิเมะแกล้งไม่อ่านข้อความของคุณสามครั้ง"],"Há uma glicínia nova perto do templo. ❀":["There's new wisteria near the temple. ❀","Hay una glicinia nueva cerca del templo. ❀","มีดอกวิสทีเรียใหม่ใกล้ศาลเจ้า ❀"],"Satoru pergunta se você já almoçou.":["Satoru asks if you've had lunch.","Satoru pregunta si ya almorzaste.","ซาโตรุถามว่ากินข้าวเที่ยงหรือยัง"],"Utahime salvou uma foto de vocês. Em segredo.":["Utahime saved a photo of you two. Secretly.","Utahime guardó una foto de ustedes. En secreto.","อุตาฮิเมะแอบเซฟรูปคู่ของคุณไว้"],"Bom dia, senhorita responsabilidade.":["Good morning, Miss Responsibility.","Buenos días, señorita responsabilidad.","อรุณสวัสดิ์ คุณหนูเจ้าความรับผิดชอบ"],"São oito da manhã. O que você quebrou?":["It's eight a.m. What did you break?","Son las ocho. ¿Qué rompiste?","แปดโมงเช้าเอง ไปทำอะไรพังมา"],"Nada! Ainda. Só queria saber se você dormiu bem.":["Nothing! Yet. Just wanted to know if you slept well.","¡Nada! Todavía. Solo quería saber si dormiste bien.","เปล่า! ยังไม่ได้ทำ แค่อยากรู้ว่าหลับสบายไหม"],"...Dormi. Obrigada por perguntar.":["...I did. Thanks for asking.","...Sí. Gracias por preguntar.","...หลับสบาย ขอบคุณที่ถาม"],"Vou guardar essa mensagem para sempre.":["I'm keeping this message forever.","Guardaré este mensaje para siempre.","จะเก็บข้อความนี้ไว้ตลอดไป"],"Vou apagar.":["I'm deleting it.","Voy a borrarlo.","จะลบแล้ว"],"Uma coisa que não digo":["Something I don't say","Algo que no digo","สิ่งที่ฉันไม่เคยพูด"],"Faço piada porque é mais fácil do que admitir que procuro você em toda sala em que entro.":["I joke because it's easier than admitting I look for you in every room.","Bromeo porque es más fácil que admitir que te busco en cada sala.","ฉันเล่นมุก เพราะง่ายกว่ายอมรับว่ามองหาเธอในทุกห้อง"],"Não vou entregar":["I won't send this","No la voy a entregar","จะไม่ส่งให้"],"Você me tira a paciência. E, mesmo assim, quando demora a voltar, fico olhando para a porta.":["You wear out my patience. Still, when you're late, I watch the door.","Me sacas de quicio. Aun así, cuando tardas, miro la puerta.","นายทำให้หมดความอดทน แต่พอกลับช้า ฉันก็คอยมองประตู"],"Ela gosta de lugares tranquilos.":["She likes quiet places.","Le gustan los lugares tranquilos.","เธอชอบที่เงียบๆ"],"Não devo fazer piadas quando ela estiver cansada.":["I shouldn't joke when she's tired.","No debo bromear cuando está cansada.","ไม่ควรเล่นมุกตอนเธอเหนื่อย"],"O silêncio também pode ser uma forma de carinho.":["Silence can be affection too.","El silencio también puede ser cariño.","ความเงียบก็เป็นความอ่อนโยนได้"],"Ela fica bonita quando está concentrada.":["She looks lovely when she's focused.","Se ve bonita cuando está concentrada.","ตอนเธอตั้งใจ เธอสวย"],"Preciso aprender a ouvir sem tentar transformar tudo em uma brincadeira.":["I need to learn to listen without turning everything into a joke.","Debo aprender a escuchar sin convertirlo todo en broma.","ต้องหัดฟังโดยไม่ทำทุกอย่างเป็นเรื่องตลก"],"Ele é insuportável. Mas está tentando.":["He's unbearable. But he's trying.","Es insoportable. Pero lo intenta.","เขาเหลือทนจริงๆ แต่ก็พยายามอยู่"],"Não deveria ter achado aquele sorriso tão bonito.":["I shouldn't have found that smile so nice.","No debí encontrar tan bonita esa sonrisa.","ไม่น่าคิดว่ารอยยิ้มนั้นดูดีเลย"],"Às vezes, ele consegue ser surpreendentemente atencioso.":["Sometimes he can be surprisingly thoughtful.","A veces es sorprendentemente atento.","บางครั้งเขาก็ใส่ใจอย่างน่าแปลกใจ"],"Talvez eu esteja começando a confiar nele novamente.":["Maybe I'm starting to trust him again.","Quizá estoy empezando a confiar en él otra vez.","บางทีฉันอาจเริ่มไว้ใจเขาอีกครั้ง"],"Primeiro encontro":["First meeting","Primer encuentro","การพบกันครั้งแรก"],"Uma apresentação formal que durou pouco antes da primeira discussão.":["A formal introduction that barely lasted until the first argument.","Una presentación formal que duró poco antes de la primera discusión.","การแนะนำตัวอย่างเป็นทางการ ก่อนจะเถียงกันครั้งแรกในเวลาไม่นาน"],"Primeiras provocações":["First teasing","Primeras bromas","การแหย่ครั้งแรกๆ"],"Ele descobriu exatamente como tirá-la do sério.":["He found out exactly how to get on her nerves.","Él descubrió exactamente cómo sacarla de quicio.","เขาค้นพบว่าต้องทำอย่างไรเธอถึงจะโมโห"],"Missões conjuntas":["Joint missions","Misiones conjuntas","ภารกิจร่วมกัน"],"Brigaram no caminho e trabalharam em sintonia quando importava.":["They bickered on the way and worked in sync when it mattered.","Discutieron en el camino y actuaron en sintonía cuando importaba.","เถียงกันตลอดทาง แต่เข้าขากันในยามสำคัญ"],"Um desentendimento":["A falling-out","Un desacuerdo","ความไม่เข้าใจกัน"],"Uma brincadeira na hora errada. Vários dias de silêncio.":["A joke at the wrong time. Days of silence.","Una broma a destiempo. Varios días de silencio.","มุกผิดเวลา แล้วเงียบกันหลายวัน"],"Reconciliação":["Making up","Reconciliación","การคืนดี"],"Um pedido de desculpas sem piada no final.":["An apology with no joke at the end.","Una disculpa sin broma al final.","คำขอโทษที่ไม่มีมุกตบท้าย"],"Primeiro encontro romântico":["First romantic evening","Primera cita romántica","เดตโรแมนติกครั้งแรก"],"Lanternas, chá e nenhum dos dois chamando aquilo de encontro.":["Lanterns, tea, and neither of them calling it a date.","Faroles, té y ninguno llamándolo cita.","โคมไฟ น้ำชา และไม่มีใครยอมเรียกว่าเดต"],"Primeiro encontro oficial":["First official date","Primera cita oficial","เดตอย่างเป็นทางการครั้งแรก"],"Desta vez, com a palavra dita em voz alta.":["This time, the word was said out loud.","Esta vez, con la palabra dicha en voz alta.","คราวนี้พูดคำนั้นออกมาดังๆ"],"O relacionamento cresce":["The relationship grows","La relación crece","ความสัมพันธ์เติบโต"],"Menos defesas, mais cuidado.":["Fewer walls, more care.","Menos defensas, más cuidado.","กำแพงน้อยลง ใส่ใจมากขึ้น"],"Aniversário do primeiro encontro oficial":["Anniversary of the first official date","Aniversario de la primera cita oficial","ครบรอบเดตอย่างเป็นทางการครั้งแรก"],"Dia da reconciliação":["Reconciliation day","Día de la reconciliación","วันคืนดี"],"Tantos momentos":["So many moments","Tantos momentos","หลายช่วงเวลา"],"Juntei tudo num lugar só. Não conta para ela que fui eu.":["I put it all in one place. Don't tell her it was me.","Lo junté todo en un lugar. No le digas que fui yo.","ฉันรวมไว้ที่เดียว อย่าบอกเธอว่าเป็นฉัน"],"Ligação fora de hora":["A badly timed call","Una llamada a deshora","สายที่โทรมาผิดเวลา"],"Liguei só para ouvir sua bronca. Valeu a pena.":["I called just to hear you scold me. Worth it.","Llamé solo para oír tu regaño. Valió la pena.","โทรไปเพื่อฟังเธอดุ คุ้มมาก"],"Corre!":["Run!","¡Corre!","วิ่ง!"],"Se você me alcançar, eu peço desculpas. Talvez.":["If you catch me, I'll apologize. Maybe.","Si me alcanzas, me disculpo. Quizá.","ถ้าไล่ทัน จะขอโทษ มั้งนะ"],"Olho no olho":["Eye to eye","Cara a cara","สบตา"],"Você sorri como se soubesse. Odeio que talvez saiba.":["You smile as if you know. I hate that you might.","Sonríes como si supieras. Odio que quizá sea así.","นายยิ้มเหมือนรู้ทัน เกลียดที่นายอาจรู้จริงๆ"],"Caminho do templo":["The temple path","El camino del templo","ทางเดินศาลเจ้า"],"Andamos lado a lado sem brigar. Quase um recorde.":["We walked side by side without fighting. Nearly a record.","Caminamos juntos sin pelear. Casi un récord.","เดินเคียงกันโดยไม่ทะเลาะ เกือบเป็นสถิติ"],"Chá em silêncio":["Tea in silence","Té en silencio","ดื่มชาเงียบๆ"],"O chá estava bom. A companhia, tolerável.":["The tea was good. The company, tolerable.","El té estaba bueno. La compañía, tolerable.","ชาอร่อย ส่วนคนนั่งข้างก็พอทนได้"]};
+const LANGS={pt:['Português (Brasil)','pt-BR'],en:['English','en-US'],es:['Español','es-ES'],th:['ไทย','th-TH']};
+const lang=()=>(S&&S.p&&LANGS[S.p.lang]&&S.p.lang)||'pt',LOC=()=>LANGS[lang()][1];
+function T(x){
+ const i=['en','es','th'].indexOf(lang());if(i<0)return x;const k=String(x).trim();
+ if(D[k])return D[k][i];
+ const m=k.match(/^([^\p{L}.¡¿]+)(.+)$/u);return m&&D[m[2]]?m[1]+D[m[2]][i]:x;
+}
+function tx(root){
+ const w=document.createTreeWalker(root,4);let n;
+ while((n=w.nextNode())){if(n.parentElement.closest('textarea,script,style,[data-p=lang]'))continue;n._pt??=n.nodeValue;n.nodeValue=T(n._pt)}
+ root.querySelectorAll('[placeholder],[aria-label]').forEach(e=>['placeholder','aria-label'].forEach(a=>{if(!e.hasAttribute(a))return;const k='pt'+a[0];e.dataset[k]??=e.getAttribute(a);e.setAttribute(a,T(e.dataset[k]))}));
+}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pick=a=>a[Math.random()*a.length|0];
+const iso=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const br=d=>d?new Date(d+'T12:00').toLocaleDateString(LOC()):'';
+const WHO={s:{n:'Satoru',i:'✿'},u:{n:'Utahime',i:'❀'}};
+const PH={
+s:['Admita: seu dia fica melhor quando eu apareço.','Trouxe doces. Um é seu. Talvez.','Eu? Provocar você? Só todos os dias.','Come alguma coisa antes de voltar ao trabalho, tá?','Sou ótimo em muitas coisas. Esperar resposta sua não é uma delas.','Gostei de te ver rindo hoje.'],
+u:['Se veio me irritar, volte depois do expediente.','Você é um idiota. Chegou bem?','Não se acostume, mas obrigada.','Guardei um chá para você. Não comente.','Pontualidade, Satoru. Procure no dicionário.','Só estou sorrindo porque o dia foi bom. Não é por sua causa.']};
+const NOTIF=['Satoru deixou um docinho na sua mesa. 🍡','Utahime fingiu que não leu sua mensagem três vezes.','Há uma glicínia nova perto do templo. ❀','Satoru pergunta se você já almoçou.','Utahime salvou uma foto de vocês. Em segredo.'];
+const CATS=['Kyoto','Tokyo','Encontros','Missões','Festivais','Momentos cotidianos'];
+const COUNT=[['prov','Vezes que Satoru provocou Utahime',128],['idio','Vezes que Utahime chamou Satoru de idiota',97],['desc','Vezes que Satoru pediu desculpas',12],['enc','Encontros',7],['car','Mensagens carinhosas',43]];
+function seed(){
+const msg=(f,t,d)=>({id:uid(),who:f,text:t,at:d});const y=new Date(Date.now()-864e5);const at=(h,m)=>{const d=new Date(y);d.setHours(h,m);return d.toISOString()};
+const note=(who,text,i)=>({id:uid(),who,text,date:iso(new Date(Date.now()-i*864e5))});
+const ev=(date,title,text)=>({id:uid(),date,title,text,img:''});
+return{theme:'light',hero:'',
+msgs:[msg('s','Bom dia, senhorita responsabilidade.',at(8,2)),msg('u','São oito da manhã. O que você quebrou?',at(8,5)),msg('s','Nada! Ainda. Só queria saber se você dormiu bem.',at(8,6)),msg('u','...Dormi. Obrigada por perguntar.',at(8,11)),msg('s','Vou guardar essa mensagem para sempre.',at(8,11)),msg('u','Vou apagar.',at(8,12))],
+letters:[{id:uid(),who:'s',title:'Uma coisa que não digo',text:'Faço piada porque é mais fácil do que admitir que procuro você em toda sala em que entro.',date:iso(),fav:false},{id:uid(),who:'u',title:'Não vou entregar',text:'Você me tira a paciência. E, mesmo assim, quando demora a voltar, fico olhando para a porta.',date:iso(),fav:false}],
+notes:[...['Ela gosta de lugares tranquilos.','Não devo fazer piadas quando ela estiver cansada.','O silêncio também pode ser uma forma de carinho.','Ela fica bonita quando está concentrada.','Preciso aprender a ouvir sem tentar transformar tudo em uma brincadeira.'].map((t,i)=>note('s',t,i)),...['Ele é insuportável. Mas está tentando.','Não deveria ter achado aquele sorriso tão bonito.','Às vezes, ele consegue ser surpreendentemente atencioso.','Talvez eu esteja começando a confiar nele novamente.'].map((t,i)=>note('u',t,i))],
+events:[ev('2024-04-02','Primeiro encontro','Uma apresentação formal que durou pouco antes da primeira discussão.'),ev('2024-04-15','Primeiras provocações','Ele descobriu exatamente como tirá-la do sério.'),ev('2024-06-20','Missões conjuntas','Brigaram no caminho e trabalharam em sintonia quando importava.'),ev('2024-09-03','Um desentendimento','Uma brincadeira na hora errada. Vários dias de silêncio.'),ev('2024-09-12','Reconciliação','Um pedido de desculpas sem piada no final.'),ev('2024-11-08','Primeiro encontro romântico','Lanternas, chá e nenhum dos dois chamando aquilo de encontro.'),ev('2025-02-14','Primeiro encontro oficial','Desta vez, com a palavra dita em voz alta.'),ev('2025-08-10','O relacionamento cresce','Menos defesas, mais cuidado.')],
+photos:[],counts:Object.fromEntries(COUNT.map(c=>[c[0],c[2]])),
+dates:[{id:uid(),date:'2025-02-14',title:'Aniversário do primeiro encontro oficial'},{id:uid(),date:'2024-09-12',title:'Dia da reconciliação'}]};
+}
+/* armazenamento: IndexedDB, um registro com todo o estado */
+let db=null,S;
+const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('blue-wisteria',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const load=()=>new Promise((ok,no)=>{const r=db.transaction('kv').objectStore('kv').get('state');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+function save(){
+ const fail=()=>toast('⚠ Não consegui salvar neste navegador. O que mudou some ao recarregar.');
+ if(!db)return fail();
+ try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(S,'state');t.onabort=t.onerror=fail}catch(e){fail()}
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=T(m);t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3800)}
+/* formulário genérico */
+function form(title,fields,done,okLabel='Salvar'){
+ const d=$('#dlg');
+ d.innerHTML=`<form><h3>${title}</h3>${fields.map(f=>{const v=esc(f.v??'');let c;
+  if(f.t==='area')c=`<textarea name="${f.k}" rows="7" required>${v}</textarea>`;
+  else if(f.t==='sel')c=`<select name="${f.k}">${f.o.map(([a,b])=>`<option value="${a}" ${a===f.v?'selected':''}>${b}</option>`).join('')}</select>`;
+  else if(f.t==='file')c=`<input type="file" accept="image/*" name="${f.k}" ${f.req?'required':''}>`;
+  else c=`<input type="${f.t||'text'}" name="${f.k}" value="${v}" required>`;
+  return`<label>${f.l}${c}</label>`}).join('')}<div class="row"><span class="sp"></span><button type="button" data-x>Cancelar</button><button class="main">${okLabel}</button></div></form>`;
+ d.querySelector('[data-x]').onclick=()=>d.close();
+ d.querySelector('form').onsubmit=async e=>{e.preventDefault();const o={};
+  try{for(const f of fields){const el=e.target.elements[f.k];o[f.k]=f.t==='file'?(el.files[0]?await shrink(el.files[0]):''):el.value.trim()}}
+  catch(err){return toast('Não consegui ler essa imagem. Tente JPG ou PNG.')}
+  d.close();done(o);save();render()};
+ tx(d);d.showModal();
+}
+const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};i.onerror=no;i.src=u});
+const whoSel=v=>({k:'who',l:'Autor',t:'sel',v,o:[['s','Satoru'],['u','Utahime']]});
+const acts=(list,id,fav)=>`<span class="act">${fav===undefined?'':`<button data-a="fav" data-l="${list}" data-id="${id}" aria-label="Favoritar">${fav?'♥':'♡'}</button> `}<button data-a="edit" data-l="${list}" data-id="${id}">Editar</button> <button data-a="del" data-l="${list}" data-id="${id}">Excluir</button></span>`;
+const EDIT={
+msgs:x=>[whoSel(x.who),{k:'text',l:'Mensagem',t:'area',v:x.text}],
+letters:x=>[whoSel(x.who),{k:'title',l:'Título',v:x.title},{k:'text',l:'Carta',t:'area',v:x.text},{k:'img',l:'Imagem (opcional)',t:'file'}],
+notes:x=>[{k:'text',l:'Anotação',t:'area',v:x.text}],
+events:x=>[{k:'date',l:'Data',t:'date',v:x.date||iso()},{k:'title',l:'Título',v:x.title},{k:'text',l:'Descrição',t:'area',v:x.text},{k:'img',l:'Imagem (opcional)',t:'file'}],
+photos:x=>[{k:'cat',l:'Categoria',t:'sel',v:x.cat,o:CATS.map(c=>[c,c])},{k:'title',l:'Legenda',v:x.title},{k:'date',l:'Data',t:'date',v:x.date||iso()},{k:'img',l:x.img?'Trocar imagem (opcional)':'Imagem',t:'file',req:!x.img}],
+dates:x=>[{k:'date',l:'Data',t:'date',v:x.date||iso()},{k:'title',l:'O que celebrar',v:x.title}]};
+function edit(list,item,extra={}){
+ const shown=item&&{...item,title:item.title&&T(item.title),text:item.text&&T(item.text)};
+ form(item?'Editar':'Novo registro',EDIT[list](shown||extra),o=>{
+  if(item)for(const k of ['title','text'])if(k in o&&o[k]===shown[k])o[k]=item[k];
+  if(!o.img)delete o.img;
+  if(item)Object.assign(item,o);
+  else S[list].push({id:uid(),date:iso(),at:new Date().toISOString(),fav:false,img:'',...extra,...o});
+ });
+}
+/* telas */
+const ART=`<svg viewBox="0 0 800 340" role="img" aria-label="Duas lanternas, uma com estrela e outra com flor, sob glicínias ao luar"><rect width="800" height="340" style="fill:var(--a)"/><circle cx="400" cy="120" r="70" fill="#fbf1cf"/><g id="w"></g><path d="M0 300Q200 250 400 295T800 285V340H0Z" style="fill:var(--card)"/><g stroke="#c6a04c" stroke-width="3"><path d="M300 0V150M500 0V170" fill="none"/><ellipse cx="300" cy="205" rx="46" ry="56" fill="#fff"/><ellipse cx="500" cy="225" rx="46" ry="56" fill="#fff"/></g><text x="300" y="220" font-size="44" text-anchor="middle" fill="#a50d26">✿</text><text x="500" y="240" font-size="44" text-anchor="middle" fill="#a50d26">❀</text></svg>`;
+function vines(){const g=$('#w');if(!g)return;let h='';[20,70,125,185,610,665,725,780].forEach((x,i)=>{for(let j=0;j<11+i%3*3;j++)h+=`<circle cx="${x+(j%2?9:-9)*(1-j/22)}" cy="${j*13}" r="${11-j*.5}" fill="${j%3?'#fff':'#ffd5da'}"/>`});g.innerHTML=h}
+const PAD={cor:'#c8102e',fonte:'classica',tam:'16',canto:'4',petala:'',frase:'Cada memória de vocês tem um lugar aqui.'};
+const P=()=>({...PAD,...S.p});
+const CORES=[['#c8102e','Vermelho e branco'],['#7d5bbe','Lilás'],['#2f7fc1','Azul'],['#c2457e','Rosa'],['#2e7d5b','Verde'],['#9a7420','Dourado']];
+const FONTES={classica:["'Zen Maru Gothic','Noto Sans Thai',system-ui,sans-serif","'Shippori Mincho',serif"],simples:["'Noto Sans Thai',system-ui,sans-serif","'Noto Sans Thai',system-ui,sans-serif"],manuscrita:["'Zen Maru Gothic',sans-serif","'Caveat',cursive"]};
+function look(){
+ h_lang();
+ const o=P(),h=document.documentElement,[b,t]=FONTES[o.fonte]||FONTES.classica;
+ h.dataset.theme=S.theme;h.style.setProperty('--a',o.cor);h.style.fontSize=o.tam+'px';h.style.setProperty('--fb',b);h.style.setProperty('--ft',t);h.style.setProperty('--r',o.canto+'px');
+ document.querySelectorAll('.petal').forEach(e=>{e.textContent=o.petala;e.hidden=!o.petala});
+}
+const langSel=()=>Object.entries(LANGS).map(([v,[n]])=>`<option value="${v}" ${lang()===v?'selected':''}>${n}</option>`).join('');
+function h_lang(){document.documentElement.lang=LOC();const e=$('#lang');e.innerHTML=langSel();tx(document.querySelector('header'));tx($('#nav'));tx($('#app'))}
+const opt=(k,l,list)=>`<label>${l}<select data-p="${k}">${list.map(([v,n])=>`<option value="${v}" ${P()[k]===v?'selected':''}>${n}</option>`).join('')}</select></label>`;
+let tab='inicio',hello,cat='Todas',onlyFav=false,author='s',month=new Date();
+const TABS={inicio:'Início',msgs:'Mensagens',cartas:'Cartas',satoru:'Diário de Satoru',utahime:'Diário de Utahime',linha:'Linha do tempo',galeria:'Galeria',contador:'Provocações',datas:'Calendário',favs:'Favoritos',ajustes:'Personalizar'};
+const card=(l,x,cls,inner,fav)=>`<article class="card ${cls}">${inner}<div>${acts(l,x.id,fav)}</div></article>`;
+const letter=x=>card('letters',x,'letter',`<h3>${esc(x.title)}</h3>${x.img?`<img class="mem" src="${esc(x.img)}" alt="${esc(x.title)}">`:''}${esc(x.text)}<div>— ${WHO[x.who].n}</div><small>${T('Criada em')} ${br(x.date)}</small>`,!!x.fav);
+const photo=x=>card('photos',x,'',`<img class="ph" src="${x.img}" alt="${esc(x.title)}"><h3>${esc(x.title)}</h3><small>${T(x.cat)} · ${br(x.date)}</small>`,!!x.fav);
+const newest=a=>[...a].sort((p,q)=>q.date.localeCompare(p.date));
+const empty=t=>`<p class="card mu">${t}</p>`;
+const add=(l,t,extra='')=>`<button class="main" data-a="new" data-l="${l}" ${extra}>${t}</button>`;
+const VIEW={
+ajustes:()=>`<h2>Personalizar</h2><div class="card"><label>Idioma<select data-p="lang">${langSel()}</select></label><h3>Cor do tema</h3><div class="row">${CORES.map(([c,n])=>`<button class="${P().cor===c?'on':''}" data-a="cor" data-v="${c}"><span style="color:${c}">●</span> ${n}</button>`).join('')}</div>
+<label>Outra cor<input type="color" data-p="cor" value="${P().cor}" style="height:44px"></label>
+${opt('fonte','Letra',[['classica','Clássica'],['simples','Simples'],['manuscrita','Títulos manuscritos']])}${opt('tam','Tamanho do texto',[['14','Pequeno'],['16','Médio'],['18','Grande']])}${opt('canto','Cantos dos cartões',[['4','Retos'],['18','Suaves'],['30','Bem redondos']])}${opt('petala','Enfeite que cai',[['❀','Flores'],['♥','Corações'],['★','Estrelas'],['','Nenhum']])}
+<label>Frase da página inicial<input data-p="frase" value="${esc(T(P().frase))}" maxlength="140"></label>
+<button data-a="padrao">Voltar ao padrão</button></div><h3>Capa, fotos e backup</h3><div class="row" style="justify-content:center">${['s','u'].map(w=>`<button data-a="avatar" data-v="${w}">Foto de ${WHO[w].n}</button>${S.av?.[w]?`<button data-a="unavatar" data-v="${w}">Remover foto de ${WHO[w].n}</button>`:''}`).join('')}</div>
+<div class="row" style="justify-content:center"><button data-a="hero">Trocar capa</button>${S.hero?'<button data-a="unhero">Restaurar capa</button>':''}</div><div class="card"><h3>Backup</h3><p class="mu">${S.lastBackup?T('Último arquivo salvo em')+' '+br(S.lastBackup):'Nenhum arquivo salvo ainda.'}</p><div class="row" style="justify-content:center;margin:0">${dl?'<button class="main" data-a="file">Baixar arquivo</button>':''}<button data-a="openfile">Restaurar de arquivo</button><button data-a="backup">Copiar texto</button><button data-a="restore">Colar texto</button></div><input type="file" id="bk" accept=".json,application/json" hidden></div>
+`,
+inicio:()=>`<section class="home"><h1>Infinity &amp; Song</h1>
+<p class="lead">${esc(T(P().frase))}</p><p class="mu">${new Date().toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
+${S.hero?`<img class="cover" src="${S.hero}" alt="Capa escolhida por você">`:''}
+<img src="img/icone.png" alt="" style="display:block;width:100%;max-width:360px;margin:14px auto">
+<div class="quote"><b>${WHO[hello.w].n} diz:</b><p>${hello.t}</p><button data-a="phrase">Outra frase</button> <button data-a="notify">Ver notificação</button></div>
+<small>App de fã, sem vínculo oficial. Histórias e frases são inventadas.</small></section>`,
+msgs:()=>{let day='';return`<h2>Conversa</h2><div class="card"><div class="grid">${['s','u'].map(w=>`<div class="row ${w}" style="margin:0;justify-content:center"><div class="av">${S.av?.[w]?`<img src="${esc(S.av[w])}" alt="">`:WHO[w].i}</div><button data-a="avatar" data-v="${w}">Foto de ${WHO[w].n}</button>${S.av?.[w]?`<button data-a="unavatar" data-v="${w}">Remover foto de ${WHO[w].n}</button>`:''}</div>`).join('')}</div></div>${[...S.msgs].sort((a,b)=>a.at.localeCompare(b.at)).map(m=>{const d=new Date(m.at),k=d.toLocaleDateString(LOC()),h=k!==day?`<p class="mu" style="text-align:center">${day=k}</p>`:'';return`${h}<div class="msg ${m.who}"><div class="av" title="${WHO[m.who].n}">${S.av?.[m.who]?`<img src="${esc(S.av[m.who])}" alt="">`:WHO[m.who].i}</div><div class="bub"><small>${WHO[m.who].n} · ${d.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}</small><div>${esc(m.text)}</div>${acts('msgs',m.id)}</div></div>`}).join('')||empty('Nenhuma mensagem ainda.')}
+<form id="send" class="card"><div class="row"><select name="who" style="width:auto"><option value="s">Como Satoru</option><option value="u">Como Utahime</option></select><label><input type="checkbox" name="auto" checked style="width:auto"> resposta automática</label></div><div class="row" style="flex-wrap:nowrap;margin:0"><input name="text" placeholder="Escreva uma mensagem" required aria-label="Mensagem"><button class="main">Enviar</button></div></form>`},
+cartas:()=>`<h2>Cartas não enviadas</h2><div class="row">${['s','u'].map(w=>`<button class="${author===w?'on':''}" data-a="author" data-v="${w}">${WHO[w].i} ${WHO[w].n}</button>`).join('')}<span class="sp"></span>${add('letters','Escrever carta',`data-who="${author}"`)}</div>${newest(S.letters.filter(x=>x.who===author)).map(letter).join('')||empty('Nenhuma carta aqui. Ainda.')}`,
+satoru:()=>diary('s','Coisas que aprendi sobre Utahime'),
+utahime:()=>diary('u','O que não digo sobre Satoru'),
+linha:()=>`<h2>Nossa linha do tempo</h2><div class="row">${add('events','Novo acontecimento')}</div><div class="tl">${[...S.events].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>card('events',x,'',`<small>${br(x.date)}</small><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.img?`<img class="ph" src="${x.img}" alt="">`:''}`)).join('')}</div>`,
+galeria:()=>{const l=newest(S.photos.filter(x=>cat==='Todas'||x.cat===cat));return`<h2>Galeria de memórias</h2><div class="row">${['Todas',...CATS].map(c=>`<button class="${cat===c?'on':''}" data-a="cat" data-v="${c}">${c}</button>`).join('')}</div><div class="row">${add('photos','Adicionar imagem',`data-cat="${cat==='Todas'?'Kyoto':cat}"`)}</div><div class="grid">${l.map(photo).join('')}</div>${l.length?'':empty('Sem memórias nesta categoria. Adicione a primeira imagem.')}`},
+contador:()=>`<h2>Contador de provocações</h2><div class="grid">${COUNT.map(([k,l])=>`<div class="card" style="text-align:center"><div>${l}</div><span class="num" id="n-${k}">${S.counts[k]}</span><div><button data-a="inc" data-k="${k}" data-v="-1">−1</button> <button class="main" data-a="inc" data-k="${k}" data-v="1">+1</button></div></div>`).join('')}</div>`,
+datas:()=>{const y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();const hit=md=>S.dates.filter(x=>x.date.slice(5)===md);let c=[0,1,2,3,4,5,6].map(i=>`<b>${new Date(2023,0,1+i).toLocaleDateString(LOC(),{weekday:'narrow'})}</b>`).join('')+'<span></span>'.repeat(first);for(let d=1;d<=n;d++){const k=iso(new Date(y,m,d));c+=`<button class="${hit(k.slice(5)).length?'has':''} ${k===iso()?'today':''}" data-a="day" data-v="${k}">${d}</button>`}
+return`<h2>Datas especiais</h2><div class="row"><button data-a="month" data-v="-1" aria-label="Mês anterior">‹</button><b class="sp" style="text-align:center">${month.toLocaleDateString(LOC(),{month:'long',year:'numeric'})}</b><button data-a="month" data-v="1" aria-label="Próximo mês">›</button></div><div class="card cal">${c}</div><p class="mu">Toque num dia para ver ou criar. As datas se repetem todo ano.</p>${[...S.dates].sort((a,b)=>a.date.slice(5).localeCompare(b.date.slice(5))).map(x=>card('dates',x,'',`<b>${br(x.date)}</b> · ${esc(x.title)}`)).join('')}`},
+favs:()=>{const l=S.letters.filter(x=>x.fav),p=S.photos.filter(x=>x.fav);return`<h2>Favoritos</h2>${newest(l).map(letter).join('')}<div class="grid">${newest(p).map(photo).join('')}</div>${l.length+p.length?'':empty('Toque em ♡ numa carta ou memória para guardar aqui.')}`}};
+function diary(w,t){return`<h2>${t}</h2><div class="row">${add('notes','Nova anotação',`data-who="${w}"`)}</div><div class="grid">${newest(S.notes.filter(x=>x.who===w)).map(x=>card('notes',x,'',`<p>${WHO[w].i} ${esc(x.text)}</p><small>${br(x.date)}</small>`)).join('')}</div>`}
+function render(){
+ $('#nav').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k===tab?'on':''}" data-a="tab" data-v="${k}">${v}</button>`).join('');
+ $('#app').innerHTML=VIEW[tab]();look();vines();
+}
+function go(t){tab=t;try{history.replaceState(null,'','#'+t)}catch(e){}render();$('#app').style.animation='none';$('#app').offsetWidth;$('#app').style.animation='';scrollTo(0,0)}
+addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b||!S)return;const{a,l,id,v,k}=b.dataset;const item=l&&S[l].find(x=>x.id===id);
+ if(a==='tab')go(v);
+ else if(a==='cor'){(S.p||={}).cor=v;save();render()}
+ else if(a==='padrao'){S.p={lang:lang()};save();render()}
+ else if(a==='new'){const x={};if(b.dataset.who)x.who=b.dataset.who;if(b.dataset.cat)x.cat=b.dataset.cat;edit(l,null,x)}
+ else if(a==='edit')edit(l,item);
+ else if(a==='del')form('Excluir este item? Não dá para desfazer.',[],()=>S[l]=S[l].filter(x=>x.id!==id),'Excluir');
+ else if(a==='fav'){item.fav=!item.fav;save();render()}
+ else if(a==='author'){author=v;render()}
+ else if(a==='cat'){cat=v;render()}
+ else if(a==='inc'){S.counts[k]=Math.max(0,S.counts[k]+ +v);save();const n=$('#n-'+k);n.textContent=S.counts[k];n.classList.remove('pop');n.offsetWidth;n.classList.add('pop')}
+ else if(a==='phrase'){newHello();render()}
+ else if(a==='notify')toast(pick(NOTIF));
+ else if(a==='month'){month=new Date(month.getFullYear(),month.getMonth()+ +v,1);render()}
+ else if(a==='day'){const h=S.dates.filter(x=>x.date.slice(5)===v.slice(5));h.length?toast(h.map(x=>T(x.title)).join(' · ')):edit('dates',null,{date:v})}
+ else if(a==='hero')form('Capa da página inicial',[{k:'img',l:'Sua imagem',t:'file',req:true}],o=>S.hero=o.img);
+ else if(a==='unhero'){S.hero='';save();render()}
+ else if(a==='backup'){const t=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Backup copiado. Cole num arquivo de texto e guarde.'),()=>{form('Selecione e copie o texto',[{k:'x',l:'Backup',t:'area',v:t}],()=>{},'Fechar')})}
+ else if(a==='restore')form('Restaurar backup (substitui tudo)',[{k:'x',l:'Cole o backup aqui',t:'area'}],o=>restore(o.x),'Restaurar');
+ else if(a==='openfile')$('#bk').click();
+ else if(a==='file')dl.save({filename:'infinity-and-song-'+iso()+'.json',data:JSON.stringify(S)}).then(()=>{S.lastBackup=iso();save();render();toast('Backup salvo.')},()=>toast('O arquivo não foi salvo. Tente de novo ou use "Copiar texto".'));
+ else if(a==='avatar')form('Foto de '+WHO[v].n,[{k:'img',l:'Sua imagem',t:'file',req:true}],o=>(S.av||={})[v]=o.img);
+ else if(a==='unavatar'){delete S.av[v];save();render()}
+});
+addEventListener('submit',e=>{
+ if(e.target.id!=='send')return;e.preventDefault();const f=e.target.elements,who=f.who.value,text=f.text.value.trim(),auto=f.auto.checked;if(!text)return;
+ S.msgs.push({id:uid(),who,text,at:new Date().toISOString()});save();
+ const redraw=()=>{if(tab!=='msgs')return;const d=$('#send').elements,t=d.text.value,had=document.activeElement===d.text;render();const n=$('#send').elements;n.who.value=who;n.auto.checked=auto;n.text.value=t;if(had)n.text.focus();$('#send').scrollIntoView({block:'end'})};
+ f.text.value='';redraw();
+ if(auto)setTimeout(()=>{const o=who==='s'?'u':'s';S.msgs.push({id:uid(),who:o,text:pick(PH[o]),at:new Date().toISOString()});save();redraw()},1100);
+});
+const MEM=[['s','Tantos momentos','Juntei tudo num lugar só. Não conta para ela que fui eu.'],['s','Ligação fora de hora','Liguei só para ouvir sua bronca. Valeu a pena.'],['u','Olho no olho','Você sorri como se soubesse. Odeio que talvez saiba.'],['u','Caminho do templo','Andamos lado a lado sem brigar. Quase um recorde.'],['u','Chá em silêncio','O chá estava bom. A companhia, tolerável.'],['s','Corre!','Se você me alcançar, eu peço desculpas. Talvez.']];
+function addMem(){if(S.mem1)return false;MEM.forEach(([who,title,text],i)=>S.letters.push({id:'mem'+(i+1),who,title,text,img:'',date:iso(),fav:false}));S.mem1=1;return true}
+function restore(text){
+ try{const n=JSON.parse(text);if(!['msgs','letters','notes','events','photos','dates'].every(k=>Array.isArray(n[k]))||!n.counts)throw 0;if(n.p&&!/^#[0-9a-f]{6}$/i.test(n.p.cor||PAD.cor))delete n.p.cor;S=n;addMem();save();render();toast('Backup restaurado.')}
+ catch(e){toast('Isso não é um backup válido. Nada mudou.')}
+}
+addEventListener('change',e=>{
+ const k=e.target.dataset?.p;if(k){(S.p||={})[k]=e.target.value;save();render();return}
+ if(e.target.id!=='bk'||!e.target.files[0])return;const f=e.target.files[0];e.target.value='';
+ f.text().then(t=>form('Substituir tudo pelo arquivo escolhido?',[],()=>setTimeout(()=>restore(t)),'Restaurar'));
+});
+let dl=null;
+window.claude?.use?.('downloads').then(d=>{dl=d;if(d&&S&&tab==='ajustes')render()});
+function newHello(){const w=pick(['s','u']);hello={w,t:pick(PH[w])}}
+/* música: acordes suaves gerados no navegador */
+let ac,gain,timer,step=0;
+const CH=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,440]];
+function chord(){CH[step++%4].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.45;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.3);g.gain.exponentialRampToValueAtTime(.001,t+4);o.connect(g).connect(gain);o.start(t);o.stop(t+4.1)})}
+$('#mus').onclick=()=>{const b=$('#mus');if(timer){clearInterval(timer);timer=0;ac.close();b.classList.remove('on');return}
+ try{ac=new AudioContext();gain=ac.createGain();gain.gain.value=$('#vol').value/100;gain.connect(ac.destination);chord();timer=setInterval(chord,4000);b.classList.add('on')}catch(e){toast('Áudio indisponível neste navegador.')}};
+$('#vol').oninput=e=>{if(gain)gain.gain.value=e.target.value/100};
+$('#theme').onclick=()=>{if(!S)return;S.theme=S.theme==='dark'?'light':'dark';save();document.documentElement.dataset.theme=S.theme};
+for(let i=0;i<7;i++){const p=document.createElement('span');p.className='petal';p.textContent='❀';p.style.left=Math.random()*100+'%';p.style.animationDelay=-Math.random()*14+'s';document.body.append(p)}
+(async()=>{
+ let stored,broken=false;
+ try{db=await openDB();stored=await load()}catch(e){db=null;broken=true}
+ S=stored||seed();if(!stored&&matchMedia('(prefers-color-scheme: dark)').matches)S.theme='dark';
+ const added=addMem();newHello();if(VIEW[location.hash.slice(1)])tab=location.hash.slice(1);render();
+ if(broken)toast('⚠ Este navegador bloqueou o armazenamento. Nada será salvo.');else{if(added)save();setTimeout(()=>toast(pick(NOTIF)),2500)}
+})();
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(S&&VIEW[t]&&t!==tab)go(t)});
+</script>
+</body>
+</html>
